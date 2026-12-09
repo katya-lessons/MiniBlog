@@ -3,8 +3,11 @@
 from services.avatars import allowed_file
 
 
-def test_png_extension():
+def test_png_extension_success():
     assert allowed_file("avatar.png")
+
+def test_png_extension_failed():
+    assert not allowed_file("avatar.pdf")
 
 
 def test_homepage(client):
