@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }} · MiniBlog{% endblock %}
+{% block content %}
+<article class="panel readable">
+  <div class="byline">
+    <img class="avatar small" src="{{ url_for('avatars.show', user_id=post['user_id']) }}" alt="">
+    <a href="{{ url_for('posts.index', author=post['author']) }}">@{{ post['author'] }}</a>
+    <time>{{ post['created_at'] }} UTC</time>
+  </div>
+  <h1>{{ post['title'] }}</h1>
+  <p class="post-body">{{ post['content'] }}</p>
+  {% if tags %}
+    <ul class="tags" aria-label="Теги">
+      {% for tag in tags %}<li>{{ tag['name'] }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if can_manage %}
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('posts.edit', post_id=post['id']) }}">Редактировать</a>
+      <form method="post" action="{{ url_for('posts.delete', post_id=post['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="danger">Удалить</button>
+      </form>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

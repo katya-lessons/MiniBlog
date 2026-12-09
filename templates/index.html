@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Заметки о веб-разработке</h1>
+  <p>Публикуйте свои заметки, обсуждайте учебные примеры на занятии и находите записи по автору или заголовку.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('posts.index') }}">Читать публикации</a>
+    {% if current_user %}
+      <a class="button secondary" href="{{ url_for('posts.create') }}">Написать заметку</a>
+    {% else %}
+      <a class="button secondary" href="{{ url_for('auth.register') }}">Создать аккаунт</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

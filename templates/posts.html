@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Публикации · MiniBlog{% endblock %}
+{% block content %}
+<h1>Публикации</h1>
+<form method="get" class="filters">
+  <label>По заголовку <input name="q" value="{{ search }}" maxlength="100" placeholder="Например, Flask"></label>
+  <label>По логину автора <input name="author" value="{{ author }}" placeholder="Например, alice"></label>
+  <button type="submit">Найти</button>
+  {% if author or search %}<a href="{{ url_for('posts.index') }}">Сбросить</a>{% endif %}
+</form>
+<div class="post-list">
+  {% for post in posts %}
+    <article class="panel">
+      <div class="byline">
+        <img class="avatar small" src="{{ url_for('avatars.show', user_id=post['user_id']) }}" alt="">
+        <a href="{{ url_for('posts.index', author=post['author']) }}">@{{ post['author'] }}</a>
+        <time>{{ post['created_at'] }} UTC</time>
+      </div>
+      <h2><a href="{{ url_for('posts.detail', post_id=post['id']) }}">{{ post['title'] }}</a></h2>
+      <p>{{ post['content']|truncate(160) }}</p>
+    </article>
+  {% else %}
+    <p>Публикации не найдены.</p>
+  {% endfor %}
+</div>
+{% endblock %}

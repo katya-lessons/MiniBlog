@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniBlog{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Основное меню">
+      <a class="brand" href="{{ url_for('index') }}">Mini<span>Blog</span></a>
+      <a href="{{ url_for('posts.index') }}">Публикации</a>
+      {% if current_user %}
+        <a href="{{ url_for('posts.create') }}">Написать</a>
+        {% if current_user['role'] == 'admin' %}
+          <a href="{{ url_for('admin_users') }}">Пользователи</a>
+          <a href="{{ url_for('admin_posts') }}">Управление публикациями</a>
+        {% endif %}
+        <a class="profile-link" href="{{ url_for('profile') }}">
+          <img class="avatar small" src="{{ url_for('avatars.show', user_id=current_user['id']) }}" alt="">
+          {{ current_user['username'] }}
+        </a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="secondary" type="submit">Выйти</button>
+        </form>
+      {% else %}
+        <a class="profile-link" href="{{ url_for('auth.login') }}">Войти</a>
+        <a class="button secondary" href="{{ url_for('auth.register') }}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="wrap main">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

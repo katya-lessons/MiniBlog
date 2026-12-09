@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · MiniBlog{% endblock %}
+{% block content %}
+<section class="panel readable">
+  <h1>{{ heading }}</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Заголовок <input name="title" value="{{ title|default('') }}" minlength="3" maxlength="100" required></label>
+    <label>Текст <textarea name="content" rows="9" minlength="10" maxlength="5000" required>{{ content|default('') }}</textarea></label>
+    <button type="submit">Сохранить</button>
+  </form>
+</section>
+{% endblock %}

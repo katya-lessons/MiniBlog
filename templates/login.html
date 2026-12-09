@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Вход · MiniBlog{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Вход</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Логин <input name="username" value="{{ username|default('') }}" autocomplete="username" required></label>
+    <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">Войти</button>
+  </form>
+</section>
+{% endblock %}

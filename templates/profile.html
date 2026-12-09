@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Профиль · MiniBlog{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Профиль</h1>
+  <div class="identity">
+    <img class="avatar" src="{{ url_for('avatars.show', user_id=current_user['id']) }}" alt="Аватар">
+    <div><strong>{{ profile['full_name'] }}</strong><br>@{{ current_user['username'] }} · {{ current_user['role'] }}</div>
+  </div>
+  {% if profile['bio'] %}<p>{{ profile['bio'] }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('avatars.upload') }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Новый аватар <input type="file" name="avatar" accept="image/png,image/jpeg" required></label>
+    <small>PNG или JPEG, до 2048 × 2048 пикселей. Запрос целиком до 2 МиБ.</small>
+    <button type="submit">Загрузить аватар</button>
+  </form>
+</section>
+{% endblock %}
